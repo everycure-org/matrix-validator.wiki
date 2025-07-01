@@ -1,16 +1,16 @@
-## Standard Operating Procedure (SOP): Validating and Transforming Source Data to Comply with the Matrix Schema
+# Validating and Transforming Source Data to Comply with the Matrix Schema
 
-### Overview
+## Overview
 This SOP describes the procedure for validating and transforming source data to align with the [Matrix schema](https://github.com/everycure-org/matrix-schema). It guides users through the process of checking data for schema compliance, generating reports, and preparing transformation steps to integrate data into the Matrix pipeline. This process helps ensure data sources can be integrated into the Matrix graph without schema conflicts, supporting data quality and pipeline robustness.
 
-### Objectives
+## Objectives
 * Ensure consistent data formatting across sources.  
 * Facilitate early detection of schema violations and missing fields.
 * Provide a structured, auditable pathway from raw input to pipeline-ready format.
 * Maintain compatibility with evolving schema versions.
 * Support reproducibility through versioned reports and transformation logs.
 
-### Prerequisites
+## Prerequisites
 Python ≥ 3.8
 [matrix-validator](https://pypi.org/project/matrix-validator/) installed via pip or GitHub.
 Source data in KGX format (.tsv for nodes and edges).
