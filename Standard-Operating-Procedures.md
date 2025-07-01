@@ -36,11 +36,11 @@ Run the validator on the raw source files (unmodified inputs in KGX format):
 ### 2. Schema Alignment and Transformation
 
 Based on the validation report, implement a transformation script (commonly referred to as a parser) to patch the raw data into schema-compliant format. This might include:
-Normalizing CURIEs
-Filling required fields (e.g., category, provided_by)
-Renaming or mapping edge predicates
-Resolving data type mismatches
-This patched version should be saved as a .1 revision of the original source.
+* Normalizing CURIEs
+* Filling required fields (e.g., category, provided_by)
+* Renaming or mapping edge predicates
+* Resolving data type mismatches
+This patched version should be saved as a `.1` revision of the original source.
 
 ### 3. Re-run Validator on Patched Data
 This acts as your “unit test” for parser compliance. Output reports from this step should be committed alongside data for transparency.
