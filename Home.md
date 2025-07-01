@@ -1,3 +1,3 @@
-# MATRIX validator
+## Welcome to the Matrix Validator wiki.
 
-A validation tool for KG edges and nodes in KGX format.
+The Matrix Validator is a validation tool for Knowledge Graph edges and nodes in KGX format.
