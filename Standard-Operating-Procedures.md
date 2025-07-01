@@ -1,4 +1,4 @@
-# Validating and Transforming Source Data to Comply with the Matrix Schema
+# 2.6 Validating and Transforming Source Data to Comply with the Matrix Schema
 
 ## Overview
 This SOP describes the procedure for validating and transforming source data to align with the [Matrix schema](https://github.com/everycure-org/matrix-schema). It guides users through the process of checking data for schema compliance, generating reports, and preparing transformation steps to integrate data into the Matrix pipeline. This process helps ensure data sources can be integrated into the Matrix graph without schema conflicts, supporting data quality and pipeline robustness.
@@ -11,14 +11,15 @@ This SOP describes the procedure for validating and transforming source data to 
 * Support reproducibility through versioned reports and transformation logs.
 
 ## Prerequisites
-Python ≥ 3.8
-[matrix-validator](https://pypi.org/project/matrix-validator/) installed via pip or GitHub.
-Source data in KGX format (.tsv for nodes and edges).
+* Python ≥ 3.8
+* [matrix-validator](https://pypi.org/project/matrix-validator/) installed via pip or GitHub.
+* Source data in KGX format (.tsv for nodes and edges).
 **nodes.tsv** must include: `id`, `name`, `category` (and others as defined in schema)
 **edges.tsv** must include: `subject`, `predicate`, `object`, `provided_by`, etc.
-Familiarity with the [Matrix schema](https://github.com/everycure-org/matrix-schema) definitions.
-Schema version being validated against (default from latest Matrix schema or specified via tool config)
-Installation
+* Familiarity with the [Matrix schema](https://github.com/everycure-org/matrix-schema) definitions.
+* Schema version being validated against (default from latest Matrix schema or specified via tool config)
+
+## Installation
 Install from PyPI:
 pip install matrix-validator
 
