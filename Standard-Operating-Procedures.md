@@ -20,25 +20,19 @@ This SOP describes the procedure for validating and transforming source data to 
 * Schema version being validated against (default from latest Matrix schema or specified via tool config)
 
 ## Installation
-Install from PyPI:
-pip install matrix-validator
+There are 2 ways to install:
 
-Or install a specific release directly from GitHub:
-pip install git+https://github.com/everycure-org/matrix-validator.git@v0.0.5#egg=m
-atrix-validator
-Step-by-Step Instructions
+1. Install from PyPI: `pip install matrix-validator`
+2. Install a specific release directly from GitHub: `pip install git+https://github.com/everycure-org/matrix-validator.git@v0.0.5#egg=matrix-validator`
+
+## Step-by-Step Instructions
 1. Initial Validation of Raw Data
 Use this to create a baseline snapshot of schema alignment. This first run should be done before any transformations.
 Run the validator on the raw source files (unmodified inputs in KGX format):
-# Optional: pin schema version using environment variable
-export MATRIX_SCHEMA_VERSION=v0.3.0
-matrix-validator python \
-    --report-dir tmp/ \
-    --edges path/to/raw_edges.tsv \
-    --nodes path/to/raw_nodes.tsv
-The --report-dir will contain a structured report with schema violations and warnings.
-Optional: replace python with polars or pandera for different validation engines.
-Use this report to understand what fields are missing, malformed, or misaligned.
+
+  ### Optional: pin schema version using environment variable
+  export MATRIX_SCHEMA_VERSION=v0.3.0 matrix-validator python --edges path/to/raw_edges.tsv --nodes path/to/raw_nodes.tsv
+
 2. Schema Alignment and Transformation
 Based on the validation report, implement a transformation script (commonly referred to as a parser) to patch the raw data into schema-compliant format. This might include:
 Normalizing CURIEs
