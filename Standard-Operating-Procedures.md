@@ -61,7 +61,7 @@ Prepare a changelog or patch history file (history.yaml or patch_notes.md) descr
 This history should accompany the patched files for reproducibility and transparency.
 
 ```
-#!/bin/bash`
+#!/bin/bash
 clean_edges_header -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_edges.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv
 fix_robokop_bool_columns -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv
 clean_nodes_header -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes_tmp.tsv
@@ -72,42 +72,44 @@ create_sampled_kgx -n 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv -e
 ```
 
 
-Notes for Developers
-If extending the validator or developing transformation scripts:
-To Start:
-git clone https://github.com/everycure-org/matrix-validator.git
-cd matrix-validator
-make install
-Run internal checks with make run_small_tests
-Schema definitions live in src/matrix_validator/datamodels.py, which reflects current Biolink/Matrix field expectations.
-CLI logic is defined in src/matrix_validator/cli.py using click.
-You can define new validation strategies by creating a subclass of the Validator abstract base class in validator.py and implementing the validate() method.
+## Notes for Developers
+If extending the validator or developing transformation scripts...see [Getting-Started-for-Developers](https://github.com/everycure-org/matrix-validator/wiki/Getting-Started-for-Developers)
 
-Prefix-level Validation: 
+## Prefix-level Validation: 
 In our knowledge graph, CURIEs (Compact URIs) take the form PREFIX:identifier (e.g., CHEBI:15377, MONDO:0005148). Prefix-level validation ensures semantic correctness by checking:
-That all CURIEs use valid prefixes as defined by the Biolink Model
-That prefixes align with the expected class types, such as:
-CHEBI: → chemical entities
-MONDO: → diseases
-HGNC: → genes
+* That all CURIEs use valid prefixes as defined by the Biolink Model
+* That prefixes align with the expected class types, such as:
+  * CHEBI: → chemical entities
+  * MONDO: → diseases
+  * HGNC: → genes
+
 The Validator class automatically sets up these checks by:
-Loading the official prefix list from biolink-model-prefix-map.json (via the biolink_model.prefixmaps package).
-Accepting supplemental prefixes if specified by the user in a TOML config file:
+1. Loading the official prefix list from biolink-model-prefix-map.json (via the biolink_model.prefixmaps package).
+2. Accepting supplemental prefixes if specified by the user in a TOML config file:
+
+```
 [biolink]
 supplemental_prefixes = ["FOO", "BAR"]
+```
 
 These are merged with the default prefix list.
-Mapping prefixes to Biolink classes using preferred_prefixes_per_class.json, which defines which prefixes are appropriate for each Biolink category (e.g., HGNC for biolink:Gene).
+1. Mapping prefixes to Biolink classes using preferred_prefixes_per_class.json, which defines which prefixes are appropriate for each Biolink category (e.g., HGNC for biolink:Gene).
+
 Subclasses of the Validator are responsible for using this information to:
-Validate that each node’s id has a prefix appropriate for its category
-Validate that edge subject and object CURIEs are compatible with the expected domain and range of the edge predicate
+
+* Validate that each node’s id has a prefix appropriate for its category
+* Validate that edge subject and object CURIEs are compatible with the expected domain and range of the edge predicate
+
 This helps enforce semantic alignment between identifiers and their declared types, and is especially important for schema validation and downstream reasoning.
 
-Future Enhancements
+## Future Enhancements
+
 This process will become more streamlined as:
-Schema definitions stabilize
-More reusable transformation functions are added to utility modules
-Integration of automatic patch suggestions from validator output is explored
+
+* Schema definitions stabilize
+* More reusable transformation functions are added to utility modules
+* Integration of automatic patch suggestions from validator output is explored
+
 Potential for integrating auto-generated patch suggestions based on failed validations. Plan to support schema evolution tracking using diff tools (e.g., LinkML-diff or custom YAML comparators) to identify breaking changes across schema versions and inform necessary parser updates.
 
 
