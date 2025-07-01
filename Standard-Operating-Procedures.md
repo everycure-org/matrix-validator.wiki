@@ -26,21 +26,23 @@ There are 2 ways to install:
 2. Install a specific release directly from GitHub: `pip install git+https://github.com/everycure-org/matrix-validator.git@v0.0.5#egg=matrix-validator`
 
 ## Step-by-Step Instructions
-1. Initial Validation of Raw Data
+### 1. Initial Validation of Raw Data
+
 Use this to create a baseline snapshot of schema alignment. This first run should be done before any transformations.
 Run the validator on the raw source files (unmodified inputs in KGX format):
+  > Optional: pin schema version using environment variable
+  > `export MATRIX_SCHEMA_VERSION=v0.3.0 poetry run matrix --validator polars --edges raw_edges.tsv --nodes raw_nodes.tsv`
 
-  ### Optional: pin schema version using environment variable
-  export MATRIX_SCHEMA_VERSION=v0.3.0 matrix-validator python --edges path/to/raw_edges.tsv --nodes path/to/raw_nodes.tsv
+### 2. Schema Alignment and Transformation
 
-2. Schema Alignment and Transformation
 Based on the validation report, implement a transformation script (commonly referred to as a parser) to patch the raw data into schema-compliant format. This might include:
 Normalizing CURIEs
 Filling required fields (e.g., category, provided_by)
 Renaming or mapping edge predicates
 Resolving data type mismatches
 This patched version should be saved as a .1 revision of the original source.
-3. Re-run Validator on Patched Data
+
+### 3. Re-run Validator on Patched Data
 This acts as your “unit test” for parser compliance. Output reports from this step should be committed alongside data for transparency.
 Run the validator again on the patched data:
 matrix-validator python \
