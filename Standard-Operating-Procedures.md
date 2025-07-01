@@ -58,14 +58,14 @@ Prepare a changelog or patch history file (history.yaml or patch_notes.md) descr
 * Transformations applied
 * Remaining known issues (if any)
 
-This history should accompany the patched files for reproducibility and transparency.
+This history should accompany the patched files for reproducibility and transparency.  Here is an example history.sh script that preserves the provenance of what data-side modifications were made:
 
 ```
 #!/bin/bash
-clean_edges_header -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_edges.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv
-fix_robokop_bool_columns -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv
-clean_nodes_header -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes_tmp.tsv
-mv 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes_tmp.tsv 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv
+clean_edges_header -i ./30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_edges.tsv -o ./30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv
+fix_robokop_bool_columns -i ./30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o ./30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv
+clean_nodes_header -i ./30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o ./30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes_tmp.tsv
+mv ./30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes_tmp.tsv ./30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv
 ```
 
 
