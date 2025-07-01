@@ -66,9 +66,6 @@ clean_edges_header -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_edges.tsv -o 30f
 fix_robokop_bool_columns -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv
 clean_nodes_header -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes_tmp.tsv
 mv 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes_tmp.tsv 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv
-create_sampled_kgx -n 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv -e 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv -o 30fd1bfc18cd5ccb.1 -s 10 -r
-create_sampled_kgx -n 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv -e 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv -o 30fd1bfc18cd5ccb.1 -s 100 -r
-create_sampled_kgx -n 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv -e 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv -o 30fd1bfc18cd5ccb.1 -s 1000 -r
 ```
 
 
