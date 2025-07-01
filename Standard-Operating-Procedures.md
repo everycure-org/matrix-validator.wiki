@@ -14,6 +14,7 @@ This SOP describes the procedure for validating and transforming source data to 
 * Python ≥ 3.8
 * [matrix-validator](https://pypi.org/project/matrix-validator/) installed via pip or GitHub.
 * Source data in KGX format (.tsv for nodes and edges).
+
 **  nodes.tsv** must include: `id`, `name`, `category` (and others as defined in schema)
 ** edges.tsv** must include: `subject`, `predicate`, `object`, `provided_by`, etc.
 * Familiarity with the [Matrix schema](https://github.com/everycure-org/matrix-schema) definitions.
