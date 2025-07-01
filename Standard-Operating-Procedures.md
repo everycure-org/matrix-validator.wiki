@@ -11,11 +11,11 @@ This SOP describes the procedure for validating and transforming source data to 
 * Support reproducibility through versioned reports and transformation logs.
 
 ## Prerequisites
-* Python ≥ 3.8
+* Python ≥ 3.11
 * [matrix-validator](https://pypi.org/project/matrix-validator/) installed via pip or GitHub.
 * Source data in KGX format (.tsv for nodes and edges).
-** The nodes file must include: `id`, `name`, `category` (and others as defined in schema)
-** The edges file must include: `subject`, `predicate`, `object`, `provided_by`, etc.
+  * The nodes file must include: `id`, `name`, `category` (and others as defined in schema)
+  * The edges file must include: `subject`, `predicate`, `object`, `provided_by`, etc.
 * Familiarity with the [Matrix schema](https://github.com/everycure-org/matrix-schema) definitions.
 * Schema version being validated against (default from latest Matrix schema or specified via tool config)
 
