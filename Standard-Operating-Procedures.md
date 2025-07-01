@@ -31,32 +31,46 @@ There are 2 ways to install:
 Use this to create a baseline snapshot of schema alignment. This first run should be done before any transformations.
 Run the validator on the raw source files (unmodified inputs in KGX format):
   > Optional: pin schema version using environment variable
-  > `export MATRIX_SCHEMA_VERSION=v0.3.0 poetry run matrix --validator polars --edges raw_edges.tsv --nodes raw_nodes.tsv`
+  > `poetry run matrix --validator polars --edges raw_edges.tsv --nodes raw_nodes.tsv`
 
 ### 2. Schema Alignment and Transformation
 
 Based on the validation report, implement a transformation script (commonly referred to as a parser) to patch the raw data into schema-compliant format. This might include:
+
 * Normalizing CURIEs
 * Filling required fields (e.g., category, provided_by)
 * Renaming or mapping edge predicates
 * Resolving data type mismatches
+
 This patched version should be saved as a `.1` revision of the original source.
 
 ### 3. Re-run Validator on Patched Data
 This acts as your “unit test” for parser compliance. Output reports from this step should be committed alongside data for transparency.
-Run the validator again on the patched data:
-matrix-validator python \
-    --report-dir tmp_v1/ \
-    --edges path/to/patched_edges.tsv \
-    --nodes path/to/patched_nodes.tsv
+Run the validator again on the patched data: `poetry run matrix --validator polars --edges path/to/patched_edges.tsv --nodes path/to/patched_nodes.tsv`
 
 Confirm that the data now passes validation or only triggers known, acceptable warnings.
-4. Document Changes
+
+### 4. Document Changes
+
 Prepare a changelog or patch history file (history.yaml or patch_notes.md) describing:
-Original schema violations
-Transformations applied
-Remaining known issues (if any)
+
+* Original schema violations
+* Transformations applied
+* Remaining known issues (if any)
+
 This history should accompany the patched files for reproducibility and transparency.
+
+```
+#!/bin/bash`
+clean_edges_header -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_edges.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv
+fix_robokop_bool_columns -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv
+clean_nodes_header -i 30fd1bfc18cd5ccb/robokop-30fd1bfc18cd5ccb_nodes.tsv -o 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes_tmp.tsv
+mv 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes_tmp.tsv 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv
+create_sampled_kgx -n 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv -e 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv -o 30fd1bfc18cd5ccb.1 -s 10 -r
+create_sampled_kgx -n 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv -e 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv -o 30fd1bfc18cd5ccb.1 -s 100 -r
+create_sampled_kgx -n 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_nodes.tsv -e 30fd1bfc18cd5ccb.1/robokop-30fd1bfc18cd5ccb.1_edges.tsv -o 30fd1bfc18cd5ccb.1 -s 1000 -r
+```
+
 
 Notes for Developers
 If extending the validator or developing transformation scripts:
