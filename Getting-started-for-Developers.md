@@ -1,8 +1,13 @@
-## Getting started for Developers
+# Getting started for Developers
 
-1. Make sure you have poetry installed
-2. Run `make install` to install the poetry environment
-3. Run `make run_small_tests` to see if it worked
+## Prerequisites
+* Python ≥ 3.11
+* Source data in KGX format (.tsv for nodes and edges).
+  * The nodes file must include: `id`, `name`, `category` (and others as defined in schema)
+  * The edges file must include: `subject`, `predicate`, `object`, `provided_by`, etc.
+* Make sure you have poetry installed
+* Run `make install` to install the poetry environment
+* Run `make run_small_tests` to see if it worked
 
 The tool is currently divided in the following files (basic layout):
 
